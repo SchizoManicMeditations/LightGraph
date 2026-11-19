@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lightgraph</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand"><span class="brand-mark"></span>LIGHTGRAPH</div>
+    <div class="pills">
+      <div class="pill" id="pill-conn"><span class="dot"></span><span class="pill-text">connecting…</span></div>
+      <div class="pill" id="pill-osc" title="OSC messages per second (last address)"><span class="dot"></span><span class="pill-k">OSC</span><span class="pill-text">—</span></div>
+      <div class="pill" id="pill-engine" title="Engine tick rate"><span class="pill-k">ENGINE</span><span class="pill-text">—</span></div>
+      <div class="pill" id="pill-out" title="Output mode and estimated current (click for Setup)"><span class="dot"></span><span class="pill-k">OUT</span><span class="pill-text">—</span></div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="btn-add" title="Add node (Shift+A)">＋ Add</button>
+      <button class="btn" id="btn-fit" title="Frame all (Home)">Frame</button>
+      <button class="btn" id="btn-settings" title="Layout and frame rate">Setup</button>
+      <button class="btn" id="btn-export" title="Download the project as JSON">Export</button>
+      <button class="btn" id="btn-import" title="Load a project JSON">Import</button>
+      <button class="btn icon" id="btn-stage" title="Show / hide the stage preview">◧</button>
+      <input type="file" id="file-import" accept=".json,application/json" hidden>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="canvas" tabindex="0">
+      <div id="world">
+        <svg id="wires"></svg>
+        <div id="nodes"></div>
+      </div>
+      <div id="marquee" hidden></div>
+      <div id="hint">Shift+A add · drag empty space to pan · wheel zoom · Shift-drag select · X delete · Ctrl+D duplicate · Ctrl+Z undo</div>
+      <div id="toasts"></div>
+    </section>
+    <aside id="stage">
+      <div class="panel-title">STAGE <span id="stage-meta"></span></div>
+      <canvas id="stage-canvas"></canvas>
+    </aside>
+  </main>
+
+  <div id="settings" class="popover" hidden>
+    <div class="popover-title">Output</div>
+    <div class="seg" id="set-mode" role="radiogroup" aria-label="Output mode">
+      <button data-mode="live" title="Send the graph to the tubes">Live</button>
+      <button data-mode="blackout" title="Keep sending, all black">Blackout</button>
+      <button data-mode="release" title="Stop sending; WLED goes back to its own preset after a few seconds">Release</button>
+    </div>
+    <label class="prow"><span>Master brightness</span><span class="unit"><input type="number" id="set-master" min="0" max="100" step="1">%</span></label>
+    <div class="prow"><span>White balance</span><span class="rgb">
+      <input type="number" id="set-wr" min="0" max="100" step="1" title="Red %" aria-label="Red %">
+      <input type="number" id="set-wg" min="0" max="100" step="1" title="Green %" aria-label="Green %">
+      <input type="number" id="set-wb" min="0" max="100" step="1" title="Blue %" aria-label="Blue %">
+    </span></div>
+
+    <div class="popover-title sub">Power limiter</div>
+    <label class="prow"><span>Max current</span><span class="unit"><input type="number" id="set-amps" min="0" max="500" step="0.5">A</span></label>
+    <label class="prow"><span>Per pixel, full white</span><span class="unit"><input type="number" id="set-ma" min="1" max="200" step="1">mA</span></label>
+    <div class="meterline"><i id="power-bar"></i></div>
+    <p class="popover-note" id="power-text">—</p>
+
+    <div class="popover-title sub">Layout</div>
+    <label class="prow"><span>Tubes</span><input type="number" id="set-tubes" min="1" max="64"></label>
+    <label class="prow"><span>Pixels per tube</span><input type="number" id="set-ppt" min="1" max="1000"></label>
+    <label class="prow"><span>Data enters at top</span><input type="text" id="set-flip" placeholder="e.g. 2,4" spellcheck="false"></label>
+    <label class="prow"><span>Engine fps</span><input type="number" id="set-fps" min="10" max="240"></label>
+    <p class="popover-note">Max current 0 = limiter off; set it about 20% under your PSU rating. In the graph pixel 0 is always the bottom; list tubes whose data wire enters at the top. Tubes are numbered 1…N left to right.</p>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+/engine/target/
+# Autosaved projects (export the ones you want to keep, or move them elsewhere)
+/projects/

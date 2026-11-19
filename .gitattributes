@@ -1,2 +1,4 @@
-# Auto detect text files and perform LF normalization
 * text=auto
+
+# .amxd starts with a binary header holding the patcher byte length; never convert line endings.
+*.amxd binary
